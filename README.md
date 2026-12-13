@@ -51,9 +51,9 @@ Program mengimplementasikan **Multi Linked List N-to-M Model 1**, di mana entita
 ### Struktur Berkas
 
 ```text
-data-dokumen-mll/
-├── dokumen.h        # Deklarasi struct, pointer ADT, dan prototipe primitif/prosedur/fungsi
-├── dokumen.cpp      # Implementasi operasi primitif (create, alokasi, dealokasi) dan fitur utama
+categoried-document/
+├── docs.h           # Deklarasi struct, pointer ADT, dan prototipe primitif/prosedur/fungsi
+├── docs.cpp         # Implementasi operasi primitif (create, alokasi, dealokasi) dan fitur utama
 ├── main.cpp         # Inisialisasi list dan antarmuka menu konsol CLI
 └── README.md        # Dokumentasi proyek
 ```
