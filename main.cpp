@@ -1,10 +1,10 @@
 #include "docs.h"
 int main() {
-    listJadwal LJ;
-    listPenumpang LP;
+    ListDokumen L1;
+    ListKategori L2;
 
-    createListJadwal(LJ);
-    createListPenumpang(LP);
+    createListDokumen(L1);
+    createListKategori(L2);
 
     int pilihan = -1;
 
@@ -16,11 +16,9 @@ int main() {
         cout << "4. Hapus Dokumen" << endl;
         cout << "5. Hapus kategori" << endl;
         cout << "6. Tampil semua dokumen + kategori" << endl;
-        cout << "7. Tampil dokumen berkategori tertentu
-" << endl;
+        cout << "7. Tampil dokumen berkategori tertentu" << endl;
         cout << "8. Tampil kategori milik dokumen tertentu" << endl;
-        cout << "9. Dokumen dengan kategori terbanyak/tersedikit
-" << endl;
+        cout << "9. Dokumen dengan kategori terbanyak/tersedikit" << endl;
         cout << "0. Matikan program" << endl;
         cout << "============================================" << endl;
         cout << "Pilih menu: ";
@@ -33,19 +31,20 @@ int main() {
             cin >> n;
 
             for (int i = 1; i <= n; i++) {
-                infotypeJadwal dataJ;
+                infotypeDokumen dataD;
                 cout << "\nData dokumen ke-" << i << endl;
-                cout << "nama: ";
-                getline(cin >> ws, nama);
-                cout << "no id: ";
-                getline(cin >> ws, no_id);
+                cout << "ID Dokumen: ";
+                getline(cin >> ws, dataD.idDokumen);
+                cout << "Judul: ";
+                getline(cin >> ws, dataD.judul);
+                cout << "Penulis: ";
+		getline(cin >> ws, dataD.penulis);
+		cout << "Tahun: ";
+		cin >> dataD.tahun;
 
-                adr_jadwalP P = createElemenJadwal(dataJ);
-                insertLastJ(LJ, P);
+                adrDokumen P = alokasiDokumen(dataD);
+                insertLastDokumen(L1, P);
             }
-            cout << "\n====== DOKUMEN TERDAFTAR ======" << endl;
-            showJadwal(LJ);
-
         } else if (pilihan == 2) {
             int n;
             cout << "\n--- Input Kategori ---" << endl;
@@ -53,80 +52,61 @@ int main() {
             cin >> n;
 
             for (int i = 1; i <= n; i++) {
-                infotypePenumpang dataP;
-                string dari, ke, tanggal;
+                infotypeKategori dataK;
+                cout << "\nData kategori ke-" << i << endl;
+                cout << "ID Kategori   : ";
+                getline(cin >> ws, dataK.idKategori);
+                cout << "Nama Kategori : ";
+                getline(cin >> ws, dataK.namaKategori);
 
-                cout << "\nData ke-" << i << endl;
-                cout << "Nama: ";
-                getline(cin >> ws, nama);
-                cout << "ID: ";
-                getline(cin >> ws, id);
-
-                booking(LP, dataP, LJ, dari, ke, tanggal);
+                adrKategori P = alokasiKategori(dataK);
+                insertFirstKategori(L2, P);
             }
-            cout << "\n====== KATEGORI TERDAFTAR ======" << endl;
-            showPenumpang(LP);
-
         } else if (pilihan == 3) {
-            string kodeCari;
-            cout << "\n--- Tentukan relasi dokumen-kategori ---" << endl;
-            cout << "Kode: ";
-            getline(cin >> ws, kodeCari);
-            showAllListPenumpang(LJ, LP, kodeCari);
+            string idDok, idKat;
+            cout << "\n--- Tentukan Relasi Dokumen-Kategori ---" << endl;
+            cout << "ID Dokumen  : ";
+            getline(cin >> ws, idDok);
+            cout << "ID Kategori : ";
+            getline(cin >> ws, idKat);
 
+            connectRelasi(L1, L2, idDok, idKat);
         } else if (pilihan == 4) {
-            string nikReschedule, asalRes, tujuanRes, tanggalBaru;
-            cout << "\n--- Reschedule ---" << endl;
-            cout << "NIK: ";
-            getline(cin >> ws, nikReschedule);
-            cout << "Asal: ";
-            getline(cin >> ws, asalRes);
-            cout << "Tujuan: ";
-            getline(cin >> ws, tujuanRes);
-            cout << "Tanggal Baru: ";
-            getline(cin >> ws, tanggalBaru);
+            string idDok;
+            cout << "\n--- Hapus Dokumen ---" << endl;
+            cout << "Masukkan ID Dokumen yang akan dihapus: ";
+            getline(cin >> ws, idDok);
 
-            reschedule(LP, LJ, nikReschedule, asalRes, tujuanRes, tanggalBaru);
-            cout << "Proses reschedule selesai." << endl;
-
+            deleteDokumen(L1, idDok);
         } else if (pilihan == 5) {
-            string kodeCari;
-            cout << "\n--- Tentukan relasi dokumen-kategori ---" << endl;
-            cout << "Kode: ";
-            getline(cin >> ws, kodeCari);
-            showAllListPenumpang(LJ, LP, kodeCari);
+            string idKat;
+            cout << "\n--- Hapus Kategori ---" << endl;
+            cout << "Masukkan ID Kategori yang akan dihapus: ";
+            getline(cin >> ws, idKat);
 
+            deleteKategori(L1, L2, idKat);
         } else if (pilihan == 6) {
-            string kodeCari;
-            cout << "\n--- Tentukan relasi dokumen-kategori ---" << endl;
-            cout << "Kode: ";
-            getline(cin >> ws, kodeCari);
-            showAllListPenumpang(LJ, LP, kodeCari);
-
+            cout << "\n====== DAFTAR DOKUMEN & KATEGORI ======" << endl;
+            showAllData(L1);
         } else if (pilihan == 7) {
-            string kodeCari;
-            cout << "\n--- Tentukan relasi dokumen-kategori ---" << endl;
-            cout << "Kode: ";
-            getline(cin >> ws, kodeCari);
-            showAllListPenumpang(LJ, LP, kodeCari);
+            string idKat;
+            cout << "\n--- Cari Dokumen Berdasarkan Kategori ---" << endl;
+            cout << "Masukkan ID Kategori: ";
+            getline(cin >> ws, idKat);
 
+            showDokumenByKategori(L1, L2, idKat);
         } else if (pilihan == 8) {
-            string kodeCari;
-            cout << "\n--- Tentukan relasi dokumen-kategori ---" << endl;
-            cout << "Kode: ";
-            getline(cin >> ws, kodeCari);
-            showAllListPenumpang(LJ, LP, kodeCari);
+            string idDok;
+            cout << "\n--- Cari Kategori Berdasarkan Dokumen ---" << endl;
+            cout << "Masukkan ID Dokumen: ";
+            getline(cin >> ws, idDok);
 
+            showKategoriByDokumen(L1, idDok);
         } else if (pilihan == 9) {
-            string kodeCari;
-            cout << "\n--- Tentukan relasi dokumen-kategori ---" << endl;
-            cout << "Kode: ";
-            getline(cin >> ws, kodeCari);
-            showAllListPenumpang(LJ, LP, kodeCari);
-
+            cout << "\n====== STATISTIK KATEGORI DOKUMEN ======" << endl;
+            showMinMaxKategori(L1);
         } else if (pilihan == 0) {
             cout << "Program selesai." << endl;
-
         } else {
             cout << "Pilihan tidak valid, silakan coba lagi." << endl;
         }

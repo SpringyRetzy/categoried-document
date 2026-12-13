@@ -29,9 +29,13 @@ struct elmRelasi {
     adrKategori toKategori;
     adrRelasi next;
 };
+struct ListRelasi {
+    adrRelasi first;
+};
 struct elmDokumen {
     infotypeDokumen info;
     adrDokumen next, prev;
+    ListRelasi relasi;
 };
 struct elmKategori {
     infotypeKategori info;
@@ -42,9 +46,6 @@ struct ListDokumen {
 };
 struct ListKategori {
     adrKategori first;
-};
-struct ListRelasi {
-    adrRelasi first;
 };
 
 void createListDokumen(ListDokumen &L1);
@@ -61,6 +62,7 @@ adrRelasi dealokasiRelasi(adrRelasi x);
 adrDokumen findDokumen(ListDokumen L1, string idDokumen);
 adrKategori findKategori(ListKategori L2, string idKategori);
 adrRelasi findRelasi(ListRelasi D, string idKategori);
+int countRelasi(adrDokumen D);
 
 void insertLastDokumen(ListDokumen &L1, adrDokumen P);
 void insertFirstKategori(ListKategori &L2, adrKategori P);
@@ -69,7 +71,9 @@ void connectRelasi(ListDokumen &L1, ListKategori &L2, string idDokumen, string i
 void deleteDokumen(ListDokumen &L1, string idDokumen);
 void deleteKategori(ListDokumen &L1, ListKategori &L2, string idKategori);
 
-void showAllData(ListDokumen &L1);
-void showDokumenByKategori(ListDokum)
+void showAllData(ListDokumen L1);
+void showDokumenByKategori(ListDokumen L1, ListKategori L2, string idKategori);
+void showKategoriByDokumen(ListDokumen L1, string idDokumen);
+void showMinMaxKategori(ListDokumen L1);
 
 #endif // DOCS_H_INCLUDED
