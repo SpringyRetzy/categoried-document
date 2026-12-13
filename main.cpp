@@ -1,4 +1,4 @@
-#include "docs.h"
+#include "dokumen.h"
 int main() {
     ListDokumen L1;
     ListKategori L2;
