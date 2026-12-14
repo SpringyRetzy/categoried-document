@@ -89,7 +89,8 @@ int main() {
             cout << "\n====== DAFTAR DOKUMEN & KATEGORI ======" << endl;
             showAllData(L1);
         } else if (pilihan == 7) {
-            string idKat;
+            showAllData(L1);
+			string idKat;
             cout << "\n--- Cari Dokumen Berdasarkan Kategori ---" << endl;
             cout << "Masukkan ID Kategori: ";
             getline(cin >> ws, idKat);
