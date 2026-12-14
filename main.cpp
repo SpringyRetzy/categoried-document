@@ -32,15 +32,25 @@ int main() {
 
             for (int i = 1; i <= n; i++) {
                 infotypeDokumen dataD;
-                cout << "\nData dokumen ke-" << i << endl;
-                cout << "ID Dokumen: ";
-                getline(cin >> ws, dataD.idDokumen);
-                cout << "Judul: ";
-                getline(cin >> ws, dataD.judul);
-                cout << "Penulis: ";
-		getline(cin >> ws, dataD.penulis);
-		cout << "Tahun: ";
-		cin >> dataD.tahun;
+				bool datasama = true;
+				while (datasama) {
+					datasama = false;
+	                cout << "\nData dokumen ke-" << i << endl;
+    	            cout << "ID Dokumen: ";
+        	        getline(cin >> ws, dataD.idDokumen);
+					if (findDokumen(L1, dataD.idDokumen) != nil) {
+						datasama = true;
+						cout << "[Gagal] ID dokumen sudah ada! Silahkan input ID lain." << endl;
+					}
+					if (!datasama) {
+	            	    cout << "Judul: ";
+	                	getline(cin >> ws, dataD.judul);
+		                cout << "Penulis: ";
+						getline(cin >> ws, dataD.penulis);
+						cout << "Tahun: ";
+						cin >> dataD.tahun;
+					}
+				}
 
                 adrDokumen P = alokasiDokumen(dataD);
                 insertLastDokumen(L1, P);
