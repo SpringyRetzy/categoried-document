@@ -63,12 +63,22 @@ int main() {
 
             for (int i = 1; i <= n; i++) {
                 infotypeKategori dataK;
-                cout << "\nData kategori ke-" << i << endl;
-                cout << "ID Kategori   : ";
-                getline(cin >> ws, dataK.idKategori);
-                cout << "Nama Kategori : ";
-                getline(cin >> ws, dataK.namaKategori);
-
+				bool datasama = true;
+				while (datasama) {
+					datasama = false;
+					cout << "\nData kategori ke-" << i << endl;
+                	cout << "ID Kategori   : ";
+              	  	getline(cin >> ws, dataK.idKategori);
+					if (findKategori(L2, dataK.idKategori) != nil) {
+						datasama = true;
+						cout << "[Gagal] ID kategori sudah ada! Silahkan input ID lain." << endl;
+					}
+					if (!datasama) {
+						cout << "Nama Kategori : ";
+               			getline(cin >> ws, dataK.namaKategori);
+					}
+					
+				}
                 adrKategori P = alokasiKategori(dataK);
                 insertFirstKategori(L2, P);
             }
@@ -99,6 +109,7 @@ int main() {
             cout << "\n====== DAFTAR DOKUMEN & KATEGORI ======" << endl;
             showAllData(L1);
         } else if (pilihan == 7) {
+			cout << "\n====== DAFTAR DOKUMEN & KATEGORI ======" << endl;
             showAllData(L1);
 			string idKat;
             cout << "\n--- Cari Dokumen Berdasarkan Kategori ---" << endl;
