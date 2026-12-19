@@ -26,6 +26,9 @@ int main() {
 
         if (pilihan == 1) {
             int n;
+            cout << "\n--- Daftar Dokumen Saat Ini ---" << endl;
+            showListDokumenOnly(L1);
+
             cout << "\n--- Input Dokumen ---" << endl;
             cout << "Jumlah dokumen yang ingin ditambahkan: ";
             cin >> n;
@@ -57,6 +60,9 @@ int main() {
             }
         } else if (pilihan == 2) {
             int n;
+            cout << "\n--- Daftar Kategori Saat Ini ---" << endl;
+            showListKategoriOnly(L2);
+
             cout << "\n--- Input Kategori ---" << endl;
             cout << "Jumlah Kategori yang ingin ditambahkan: ";
             cin >> n;
@@ -77,13 +83,18 @@ int main() {
 						cout << "Nama Kategori : ";
                			getline(cin >> ws, dataK.namaKategori);
 					}
-					
+
 				}
                 adrKategori P = alokasiKategori(dataK);
                 insertFirstKategori(L2, P);
             }
         } else if (pilihan == 3) {
             string idDok, idKat;
+            cout << "\n--- Daftar Dokumen ---" << endl;
+            showAllData(L1);
+            cout << "\n--- Daftar Kategori ---" << endl;
+            showListKategoriOnly(L2);
+
             cout << "\n--- Tentukan Relasi Dokumen-Kategori ---" << endl;
             cout << "ID Dokumen  : ";
             getline(cin >> ws, idDok);
@@ -93,6 +104,9 @@ int main() {
             connectRelasi(L1, L2, idDok, idKat);
         } else if (pilihan == 4) {
             string idDok;
+            cout << "\n--- Daftar Dokumen ---" << endl;
+            showAllData(L1);
+
             cout << "\n--- Hapus Dokumen ---" << endl;
             cout << "Masukkan ID Dokumen yang akan dihapus: ";
             getline(cin >> ws, idDok);
@@ -100,6 +114,9 @@ int main() {
             deleteDokumen(L1, idDok);
         } else if (pilihan == 5) {
             string idKat;
+            cout << "\n--- Daftar Kategori ---" << endl;
+            showListKategoriOnly(L2);
+
             cout << "\n--- Hapus Kategori ---" << endl;
             cout << "Masukkan ID Kategori yang akan dihapus: ";
             getline(cin >> ws, idKat);
