@@ -71,6 +71,8 @@ void connectRelasi(ListDokumen &L1, ListKategori &L2, string idDokumen, string i
 void deleteDokumen(ListDokumen &L1, string idDokumen);
 void deleteKategori(ListDokumen &L1, ListKategori &L2, string idKategori);
 
+void showListDokumenOnly(ListDokumen L1);
+void showListKategoriOnly(ListKategori L2);
 void showAllData(ListDokumen L1);
 void showDokumenByKategori(ListDokumen L1, ListKategori L2, string idKategori);
 void showKategoriByDokumen(ListDokumen L1, string idDokumen);
