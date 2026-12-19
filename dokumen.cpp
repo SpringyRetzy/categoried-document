@@ -238,6 +238,36 @@ void deleteKategori(ListDokumen &L1, ListKategori &L2, string idKategori) {
     dealokasiKategori(K);
 }
 
+// P R O C E D U R E    S H O W
+// Tampilkan semua list dokumen saja
+void showListDokumenOnly(ListDokumen L1) {
+    if (first(L1) == nil) {
+        cout << "Belum ada data dokumen." << endl;
+        return;
+    }
+    adrDokumen D = first(L1);
+    int no = 1;
+    while (D != nil) {
+        cout << no++ << ". [" << info(D).idDokumen << "] " << info(D).judul
+             << " | Penulis: " << info(D).penulis << " (" << info(D).tahun << ")" << endl;
+        D = next(D);
+    }
+}
+
+// Tampilkan semua list kategori saja
+void showListKategoriOnly(ListKategori L2) {
+    if (first(L2) == nil) {
+        cout << "Belum ada data kategori." << endl;
+        return;
+    }
+    adrKategori K = first(L2);
+    int no = 1;
+    while (K != nil) {
+        cout << no++ << ". [" << info(K).idKategori << "] " << info(K).namaKategori << endl;
+        K = next(K);
+    }
+}
+
 // f. Tampilkan semua dokumen beserta kategorinya
 void showAllData(ListDokumen L1) {
     if (first(L1) == nil) {
