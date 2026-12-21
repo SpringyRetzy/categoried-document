@@ -78,4 +78,6 @@ void showDokumenByKategori(ListDokumen L1, ListKategori L2, string idKategori);
 void showKategoriByDokumen(ListDokumen L1, string idDokumen);
 void showMinMaxKategori(ListDokumen L1);
 
+void clearCLI();
+
 #endif // DOKUMEN_H_INCLUDED

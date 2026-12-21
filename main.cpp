@@ -9,6 +9,10 @@ int main() {
     int pilihan = -1;
 
     while (pilihan != 0) {
+        if (pilihan >= 1 && pilihan <= 9) {
+            clearCLI();
+        }
+
         cout << "\n================ MENU UTAMA ================" << endl;
         cout << "1. Input Dokumen" << endl;
         cout << "2. Input Kategori" << endl;
@@ -24,6 +28,9 @@ int main() {
         cout << "Pilih menu: ";
         cin >> pilihan;
 
+        if (pilihan != 0) {
+            clearCLI();
+        }
         if (pilihan == 1) {
             int n;
             cout << "\n--- Daftar Dokumen Saat Ini ---" << endl;

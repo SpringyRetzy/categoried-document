@@ -1,5 +1,13 @@
 #include "dokumen.h"
 
+void clearCLI() {
+    #ifdef _WIN32
+        system("cls");
+    #else
+        system("clear");
+    #endif
+}
+
 // buat list
 void createListDokumen(ListDokumen &L1) {
     first(L1) = nil;
